@@ -3,152 +3,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CyberVerse</title>
+
+<title>CyberVerse 2099</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
 scroll-behavior:smooth;
 }
 
 body{
 background:#050816;
 color:white;
+font-family:Inter,sans-serif;
 overflow-x:hidden;
 }
 
-header{
+body::before{
+content:"";
 position:fixed;
 top:0;
 left:0;
 width:100%;
-padding:20px 10%;
+height:100%;
+background:
+radial-gradient(circle at top,#142857,#050816 65%);
+z-index:-3;
+}
+
+#loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#050816;
+
 display:flex;
-justify-content:space-between;
+
+justify-content:center;
+
 align-items:center;
-background:rgba(0,0,0,.6);
-backdrop-filter:blur(10px);
+
+flex-direction:column;
+
+z-index:9999;
+
+transition:1s;
+
+}
+
+#loader h1{
+
+font-family:Orbitron;
+
+letter-spacing:4px;
+
+font-size:32px;
+
+color:#00ffff;
+
+margin-bottom:30px;
+
+}
+
+.bar{
+
+width:320px;
+
+height:8px;
+
+background:#111;
+
+border-radius:30px;
+
+overflow:hidden;
+
+}
+
+.progress{
+
+height:100%;
+
+width:0;
+
+background:#00ffff;
+
+animation:load 4s linear forwards;
+
+}
+
+@keyframes load{
+
+100%{
+
+width:100%;
+
+}
+
+}
+
+.grid{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+background-image:
+
+linear-gradient(rgba(0,255,255,.05) 1px,transparent 1px),
+linear-gradient(90deg,rgba(0,255,255,.05) 1px,transparent 1px);
+
+background-size:60px 60px;
+
+animation:grid 10s linear infinite;
+
+z-index:-2;
+
+}
+
+@keyframes grid{
+
+100%{
+
+transform:translateY(60px);
+
+}
+
+}
+
+header{
+
+position:fixed;
+
+top:0;
+
+width:100%;
+
+padding:25px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:rgba(0,0,0,.3);
+
+backdrop-filter:blur(15px);
+
+z-index:1000;
+
 }
 
 .logo{
+
+font-family:Orbitron;
+
 font-size:32px;
-font-weight:bold;
+
+font-weight:900;
+
 color:#00ffff;
+
 }
 
 nav a{
-color:white;
+
 text-decoration:none;
-margin-left:25px;
+
+color:white;
+
+margin-left:28px;
+
 transition:.3s;
+
 }
 
 nav a:hover{
+
 color:#00ffff;
+
 }
 
 .hero{
+
 height:100vh;
+
 display:flex;
-flex-direction:column;
-justify-content:center;
+
 align-items:center;
+
+justify-content:center;
+
 text-align:center;
+
+flex-direction:column;
+
 padding:20px;
+
 }
 
 .hero h1{
-font-size:70px;
-margin-bottom:20px;
+
+font-size:82px;
+
+font-family:Orbitron;
+
+line-height:1.1;
+
+margin-bottom:25px;
+
 }
 
 .hero span{
+
 color:#00ffff;
+
 }
 
 .hero p{
-max-width:700px;
+
+max-width:800px;
+
+font-size:22px;
+
 line-height:1.8;
-font-size:20px;
-opacity:.9;
-margin-bottom:35px;
+
+opacity:.85;
+
+margin-bottom:40px;
+
 }
 
-.btn{
-display:inline-block;
-padding:18px 40px;
+.button{
+
+padding:18px 45px;
+
 background:#00ffff;
-color:black;
+
+border-radius:60px;
+
 text-decoration:none;
-border-radius:40px;
+
 font-weight:bold;
+
+color:black;
+
 transition:.3s;
+
 }
 
-.btn:hover{
-transform:scale(1.08);
+.button:hover{
+
+box-shadow:0 0 40px cyan;
+
+transform:translateY(-6px);
+
+}
+
+.scroll{
+
+position:absolute;
+
+bottom:40px;
+
+font-size:15px;
+
+opacity:.7;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+50%{
+
+transform:translateY(10px);
+
+}
+
 }
 
 section{
-padding:100px 10%;
-}
 
-h2{
-font-size:42px;
-margin-bottom:25px;
-color:#00ffff;
-}
+padding:120px 8%;
 
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-}
-
-.card{
-background:#111827;
-padding:25px;
-border-radius:20px;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-10px);
 }
 
 footer{
-padding:50px;
+
+padding:60px;
+
 text-align:center;
-background:#0b0b0b;
+
+background:#02030a;
+
 }
 
-.creator{
-display:inline-block;
-margin-top:25px;
-padding:15px 35px;
-background:#00ffff;
-border-radius:40px;
-color:black;
-text-decoration:none;
-font-weight:bold;
+@media(max-width:900px){
+
+.hero h1{
+
+font-size:48px;
+
 }
+
+nav{
+
+display:none;
+
+}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
+<div id="loader">
+
+<h1>INITIALIZING CYBERVERSE...</h1>
+
+<div class="bar">
+
+<div class="progress"></div>
+
+</div>
+
+</div>
+
+<div class="grid"></div>
+
 <header>
 
-<div class="logo">CYBERVERSE</div>
+<div class="logo">
+
+CYBERVERSE 2099
+
+</div>
 
 <nav>
 
-<a href="#about">О нас</a>
-<a href="#tech">Технологии</a>
-<a href="#contact">Контакты</a>
+<a href="#">Главная</a>
+<a href="#">AI</a>
+<a href="#">Технологии</a>
+<a href="#">Проекты</a>
+<a href="#">Контакты</a>
 
 </nav>
 
@@ -156,92 +374,56 @@ font-weight:bold;
 
 <section class="hero">
 
-<h1>Добро пожаловать в <span>CyberVerse</span></h1>
+<h1>
+
+THE FUTURE<br>
+
+IS <span>HERE</span>
+
+</h1>
 
 <p>
-Мы создаём технологии будущего: искусственный интеллект,
-роботов нового поколения и инновационные цифровые решения.
+
+Добро пожаловать в CyberVerse 2099 —
+цифровую вселенную, где искусственный интеллект,
+квантовые технологии и кибербезопасность становятся реальностью.
+
 </p>
 
-<a class="btn" href="#about">Начать</a>
+<a href="#" class="button">
 
-</section>
+ENTER SYSTEM
 
-<section id="about">
+</a>
 
-<h2>О компании</h2>
+<div class="scroll">
 
-<p>
-CyberVerse — это вымышленная технологическая компания,
-которая разрабатывает современные цифровые продукты,
-использует искусственный интеллект и создаёт технологии будущего.
-</p>
-
-</section>
-
-<section id="tech">
-
-<h2>Наши технологии</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>🤖 Искусственный интеллект</h3>
-<p>Современные AI-системы нового поколения.</p>
-</div>
-
-<div class="card">
-<h3>🛡 Кибербезопасность</h3>
-<p>Защита данных и облачных сервисов.</p>
-</div>
-
-<div class="card">
-<h3>☁ Облачные технологии</h3>
-<p>Высокая скорость и надёжность.</p>
-</div>
-
-<div class="card">
-<h3>🚀 Инновации</h3>
-<p>Разработка решений будущего.</p>
-</div>
+SCROLL ↓
 
 </div>
 
 </section>
   <section>
 
-<h2>Наши услуги</h2>
+<h2 style="font-family:Orbitron;font-size:46px;color:#00ffff;text-align:center;margin-bottom:60px;">
+AI CORE
+</h2>
 
 <div class="cards">
 
 <div class="card">
-<h3>🌐 Веб-разработка</h3>
-<p>Создание современных сайтов и веб-приложений с высокой скоростью работы.</p>
+<h3>🤖 Neural Intelligence</h3>
+<p>Самообучающиеся алгоритмы нового поколения способны анализировать миллиарды операций в секунду.</p>
 </div>
 
 <div class="card">
-<h3>🤖 Искусственный интеллект</h3>
-<p>Интеллектуальные системы, автоматизация процессов и чат-боты.</p>
+<h3>⚛ Quantum Processing</h3>
+<p>Использование квантовых вычислений для решения задач, невозможных для обычных компьютеров.</p>
 </div>
 
 <div class="card">
-<h3>🔒 Кибербезопасность</h3>
-<p>Защита информации, облачных сервисов и корпоративных сетей.</p>
-</div>
-
-<div class="card">
-<h3>📱 Мобильные приложения</h3>
-<p>Разработка приложений для Android и iOS с современным дизайном.</p>
-</div>
-
-<div class="card">
-<h3>☁ Cloud-сервисы</h3>
-<p>Надёжная инфраструктура и облачные решения нового поколения.</p>
-</div>
-
-<div class="card">
-<h3>⚡ Автоматизация</h3>
-<p>Создание цифровых систем для ускорения работы компаний.</p>
+<h3>🛡 Cyber Defense</h3>
+<p>Интеллектуальная система защиты цифровой инфраструктуры.</p>
 </div>
 
 </div>
@@ -250,28 +432,30 @@ CyberVerse — это вымышленная технологическая ко
 
 <section>
 
-<h2>Почему выбирают CyberVerse?</h2>
+<h2 style="font-family:Orbitron;font-size:46px;color:#00ffff;text-align:center;margin-bottom:60px;">
+OUR TECHNOLOGIES
+</h2>
 
 <div class="cards">
 
 <div class="card">
-<h3>🚀 Быстродействие</h3>
-<p>Наши проекты работают быстро даже при высокой нагрузке.</p>
+<h3>🌐 Cloud Network</h3>
+<p>Глобальная облачная сеть нового поколения.</p>
 </div>
 
 <div class="card">
-<h3>🎨 Современный дизайн</h3>
-<p>Используем минимализм, неоновые элементы и плавные анимации.</p>
+<h3>🛰 Orbital Systems</h3>
+<p>Управление спутниковыми системами в режиме реального времени.</p>
 </div>
 
 <div class="card">
-<h3>🛡 Надёжность</h3>
-<p>Каждое решение проходит тестирование перед запуском.</p>
+<h3>💎 Digital Matrix</h3>
+<p>Цифровая экосистема будущего для бизнеса и науки.</p>
 </div>
 
 <div class="card">
-<h3>💡 Инновации</h3>
-<p>Мы постоянно внедряем новые технологии и идеи.</p>
+<h3>⚡ Fusion Energy</h3>
+<p>Исследования безопасных источников энергии нового поколения.</p>
 </div>
 
 </div>
@@ -280,218 +464,67 @@ CyberVerse — это вымышленная технологическая ко
 
 <section>
 
-<h2>Статистика</h2>
+<h2 style="font-family:Orbitron;font-size:46px;color:#00ffff;text-align:center;margin-bottom:60px;">
+LIVE SYSTEM STATUS
+</h2>
 
 <div class="cards">
 
 <div class="card">
-<h1 style="color:#00ffff;font-size:48px;">150+</h1>
-<p>Успешных проектов</p>
+<h1 style="font-size:55px;color:#00ffff;">99.98%</h1>
+<p>System Stability</p>
 </div>
 
 <div class="card">
-<h1 style="color:#00ffff;font-size:48px;">98%</h1>
-<p>Довольных клиентов</p>
+<h1 style="font-size:55px;color:#00ffff;">12.7 PB</h1>
+<p>Encrypted Data</p>
 </div>
 
 <div class="card">
-<h1 style="color:#00ffff;font-size:48px;">24/7</h1>
-<p>Техническая поддержка</p>
+<h1 style="font-size:55px;color:#00ffff;">8 AI</h1>
+<p>Neural Cores</p>
 </div>
 
 <div class="card">
-<h1 style="color:#00ffff;font-size:48px;">12</h1>
-<p>Лет опыта</p>
+<h1 style="font-size:55px;color:#00ffff;">24/7</h1>
+<p>Monitoring</p>
 </div>
 
 </div>
 
 </section>
 
-<section>
+<footer>
 
-<h2>Наши проекты</h2>
+<h2 style="font-family:Orbitron;">
 
-<div class="cards">
+CyberVerse 2099
 
-<div class="card">
-<h3>AI Assistant</h3>
-<p>Интеллектуальный помощник нового поколения.</p>
-</div>
+</h2>
 
-<div class="card">
-<h3>Cyber Shield</h3>
-<p>Система защиты корпоративных данных.</p>
-</div>
+<p style="margin-top:15px;opacity:.7;">
 
-<div class="card">
-<h3>Neon OS</h3>
-<p>Концепция операционной системы будущего.</p>
-</div>
+The Future Begins Today
 
-<div class="card">
-<h3>Quantum Cloud</h3>
-<p>Высокопроизводительная облачная платформа.</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Отзывы</h2>
-
-<div class="cards">
-
-<div class="card">
-<p>"CyberVerse помогла нашей компании перейти на новый уровень."</p>
-<br>
-<strong>— Александр</strong>
-</div>
-
-<div class="card">
-<p>"Очень современный дизайн и качественная разработка."</p>
-<br>
-<strong>— Екатерина</strong>
-</div>
-
-<div class="card">
-<p>"Настоящие профессионалы своего дела."</p>
-<br>
-<strong>— Дмитрий</strong>
-</div>
-
-</div>
-
-</section>
-  <section>
-
-<h2>Наша команда</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>👨‍💼 Александр</h3>
-<p>Генеральный директор и основатель CyberVerse.</p>
-</div>
-
-<div class="card">
-<h3>👩‍💻 Екатерина</h3>
-<p>Ведущий Frontend-разработчик.</p>
-</div>
-
-<div class="card">
-<h3>🤖 Максим</h3>
-<p>Инженер по искусственному интеллекту.</p>
-</div>
-
-<div class="card">
-<h3>🛡 Анна</h3>
-<p>Специалист по кибербезопасности.</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>История компании</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>2022</h3>
-<p>Основание CyberVerse и первые проекты.</p>
-</div>
-
-<div class="card">
-<h3>2023</h3>
-<p>Создание собственной AI-платформы.</p>
-</div>
-
-<div class="card">
-<h3>2024</h3>
-<p>Запуск облачных сервисов.</p>
-</div>
-
-<div class="card">
-<h3>2025</h3>
-<p>Выход на международный рынок.</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Часто задаваемые вопросы</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>Сколько стоит разработка?</h3>
-<p>Стоимость зависит от сложности проекта и рассчитывается индивидуально.</p>
-</div>
-
-<div class="card">
-<h3>Сколько длится создание сайта?</h3>
-<p>От нескольких дней до нескольких месяцев — всё зависит от проекта.</p>
-</div>
-
-<div class="card">
-<h3>Вы работаете удалённо?</h3>
-<p>Да, мы сотрудничаем с клиентами по всему миру.</p>
-</div>
-
-<div class="card">
-<h3>Есть техническая поддержка?</h3>
-<p>Да, мы сопровождаем проекты после запуска.</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Связаться с нами</h2>
-
-<div class="card">
-
-<form>
-
-<input type="text" placeholder="Ваше имя"
-style="width:100%;padding:15px;margin-bottom:15px;border:none;border-radius:10px;">
-
-<input type="email" placeholder="E-mail"
-style="width:100%;padding:15px;margin-bottom:15px;border:none;border-radius:10px;">
-
-<textarea placeholder="Сообщение"
-style="width:100%;height:150px;padding:15px;border:none;border-radius:10px;"></textarea>
-
-<br><br>
-
-<button
-style="padding:15px 35px;border:none;border-radius:30px;background:#00ffff;font-weight:bold;cursor:pointer;">
-Отправить
-</button>
-
-</form>
-
-</div>
-
-</section>
-
-<footer id="contact">
-
-<h2>CyberVerse</h2>
-
-<p>Будущее начинается сегодня.</p>
+</p>
 
 </footer>
+
+<script>
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.display="none";
+
+},1000);
+
+},4000);
+
+</script>
 
 </body>
 </html>
